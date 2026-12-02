@@ -9,3 +9,7 @@ accelerate
 # optional: --hf-dataset
 datasets
 pytest
+# only needed to run llama.cpp's convert_hf_to_gguf.py (scripts/e2e_tiny.sh)
+sentencepiece
+protobuf
+cmake
