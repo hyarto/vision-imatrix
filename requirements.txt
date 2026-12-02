@@ -1,0 +1,10 @@
+torch>=2.2
+transformers>=4.57
+numpy
+pillow
+gguf>=0.17
+safetensors
+accelerate
+# optional: --hf-dataset
+datasets
+pytest
