@@ -32,6 +32,9 @@ if [ ! -f work/tiny-qwen3vl-f16.gguf ]; then
       --outtype f16 --outfile work/tiny-qwen3vl-f16.gguf
 fi
 
+# 2b) imatrix tensor names / column counts must match the GGUF weights one-to-one
+python scripts/check_imatrix_vs_gguf.py work/imatrix.gguf work/tiny-qwen3vl-f16.gguf
+
 # 3) quantise with the imatrix
 "$LLAMA_CPP/build/bin/llama-quantize" --imatrix work/imatrix.gguf \
     work/tiny-qwen3vl-f16.gguf "work/tiny-qwen3vl-$QUANT.gguf" "$QUANT"

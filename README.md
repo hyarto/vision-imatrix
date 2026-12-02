@@ -94,8 +94,11 @@ python -m vision_imatrix --model ... --dataset ... -o imatrix.gguf \
 ```bash
 python scripts/make_tiny_qwen3vl.py          # 42M 参数、随机 BF16 权重的 Qwen3-VL (真实 tokenizer/processor)
 bash scripts/e2e_tiny.sh                     # 随机VLM → 真实照片 → hooks → imatrix.gguf → convert → llama-quantize
-python -m pytest -q tests
+python -m pytest -q tests                    # 含与 float64 暴力基准逐元素对比 (batch=1 / 带 padding 的 batch=3)
+python scripts/check_imatrix_vs_gguf.py work/imatrix.gguf work/tiny-qwen3vl-f16.gguf   # 名称/列数与 GGUF 逐一核对
 ```
+
+> 注：`LLAMA_CPP` 环境变量可指向已有的 llama.cpp 构建目录（默认 `work/llama.cpp`，会按需 clone + 只编译 `llama-quantize`）。
 
 已验证的结果（`work/`）：
 
